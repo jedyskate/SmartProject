@@ -9,6 +9,12 @@ var builder = DistributedApplication.CreateBuilder(args);
 // Databases
 var dbs = builder.AddDatabaseResources();
 
+// Observability
+// Aspire automatically injects OTEL_EXPORTER_OTLP_* to all resources pointing to the Aspire dashboard.
+// DOTNET_DASHBOARD_OTLP_EXPORT_ENDPOINT in launchSettings.json then forwards that telemetry to the OTel
+// Collector, which fans it out to Grafana (Prometheus / Tempo / Loki).
+builder.AddObservabilityResources();
+
 // RabbitMq
 var rabbitMq = builder.AddRabbitMqResource();
 

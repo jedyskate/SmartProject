@@ -27,14 +27,4 @@ public static class ResourceInfraExtensions
 
         return resource;
     }
-
-    public static IResourceBuilder<ContainerResource> AddOTelCollectorResource(this IDistributedApplicationBuilder builder)
-    {
-        var resource = builder.AddContainer("otel-collector", "otel/opentelemetry-collector:latest")
-            .WithBindMount("Volumes/OTel/otel-config.yaml", "/etc/otelcol/otel-config.yaml")
-            .WithHttpEndpoint(name: "http", port: 4318, targetPort: 4318)
-            .WithArgs("--config", "/etc/otelcol/otel-config.yaml");
-
-        return resource;
-    }
 }

@@ -10,8 +10,10 @@
         "ASPNETCORE_ENVIRONMENT": "Development",
         "DOTNET_ENVIRONMENT": "Development",
         //ASPIRE OTEL COLLECTOR URL::OTEL_EXPORTER_OTLP_ENDPOINT
+        //"ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL": "http://localhost:4317",        //GRPC (collector attempt)
         "ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL": "https://localhost:21004",        //GRPC
         //ASPIRE OTEL COLLECTOR URL::OTEL_EXPORTER_OTLP_ENDPOINT
+        //"ASPIRE_DASHBOARD_OTLP_HTTP_ENDPOINT_URL": "http://localhost:4318",   //HTTP (collector attempt)
         "ASPIRE_DASHBOARD_OTLP_HTTP_ENDPOINT_URL": "https://localhost:21005",   //HTTP
         "ASPIRE_RESOURCE_SERVICE_ENDPOINT_URL": "https://localhost:22102",
         "ASPIRE_DASHBOARD_CORS_ALLOWED_ORIGINS": "*",
@@ -19,7 +21,11 @@
         "ASPIRE_DASHBOARD_MCP_ENDPOINT_URL": "http://localhost:21006",
         //ASPIRE MCP API KEY (Static)
         "ASPIRE_DASHBOARD_MCP_API_KEY": "895c23f278a747a506a6bb7ac4486722",
-        "ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true"
+        "ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true",
+        // Forward all telemetry received by the Aspire dashboard to the OTel Collector → Grafana stack.
+        // Resources push to Aspire automatically; the dashboard then relays to Grafana without any
+        // per-resource OTEL environment variable overrides being required.
+        "DOTNET_DASHBOARD_OTLP_EXPORT_ENDPOINT": "http://localhost:14317"
       }
     },
     "http": {
