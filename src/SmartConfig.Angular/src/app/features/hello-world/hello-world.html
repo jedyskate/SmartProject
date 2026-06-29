@@ -1,0 +1,28 @@
+<div class="page">
+  <h1>Hello World</h1>
+  <p class="subtitle">Send a message to the Orleans backend and get a response.</p>
+
+  <div class="form-row">
+    <input
+      type="text"
+      name="name"
+      placeholder="Enter your name"
+      [(ngModel)]="name"
+      (keyup.enter)="sayHello()"
+      [disabled]="loading()"
+    />
+    <button (click)="sayHello()" [disabled]="loading() || !name.trim()">
+      {{ loading() ? 'Sending...' : 'Say Hello' }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  @if (response()) {
+    <div class="alert alert-success">
+      <strong>Response:</strong> {{ response() }}
+    </div>
+  }
+</div>

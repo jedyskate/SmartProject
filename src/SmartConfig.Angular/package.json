@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "npm install && ng serve",
+    "start": "npm install && node generate-env.mjs && ng serve",
     "start:ssl": "start --ssl --port 4212",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",

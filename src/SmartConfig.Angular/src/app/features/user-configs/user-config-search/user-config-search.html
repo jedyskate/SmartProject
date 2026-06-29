@@ -1,0 +1,53 @@
+<div class="page">
+  <div class="page-header">
+    <h1>User Configs</h1>
+    <a routerLink="/user-configs/create" class="btn btn-primary">+ Create</a>
+  </div>
+
+  <div class="filters">
+    <input type="text" placeholder="Identifier" [(ngModel)]="searchIdentifier" (keyup.enter)="search()" />
+    <input type="text" placeholder="Name" [(ngModel)]="searchName" (keyup.enter)="search()" />
+    <select [(ngModel)]="searchStatus">
+      <option value="">All statuses</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+      <option value="Deleted">Deleted</option>
+    </select>
+    <button (click)="search()" [disabled]="loading()">Search</button>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else if (configs().length === 0) {
+    <p class="empty-state">No user configs found.</p>
+  } @else {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Identifier</th>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (config of configs(); track config.identifier) {
+          <tr>
+            <td>{{ config.identifier }}</td>
+            <td>{{ config.name }}</td>
+            <td><span [class]="getStatusClass(config.status)">{{ config.status }}</span></td>
+            <td>{{ config.updatedUtc | date: 'short' }}</td>
+            <td>
+              <a [routerLink]="['/user-configs', config.identifier, 'edit']" class="btn btn-sm">Edit</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

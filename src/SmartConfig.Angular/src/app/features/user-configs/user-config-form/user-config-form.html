@@ -1,0 +1,94 @@
+<div class="page">
+  <h1>{{ isEdit() ? 'Edit' : 'Create' }} User Config</h1>
+
+  @if (loading()) {
+    <p>Loading...</p>
+  } @else {
+    <form (ngSubmit)="save()" class="form">
+      <div class="form-group">
+        <label for="identifier">Identifier</label>
+        <input
+          id="identifier"
+          type="text"
+          [(ngModel)]="model.identifier"
+          name="identifier"
+          [disabled]="isEdit()"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input id="name" type="text" [(ngModel)]="model.name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" [(ngModel)]="model.status" name="status">
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="language">Language</label>
+        <input
+          id="language"
+          type="text"
+          [(ngModel)]="model.userPreferences!.language"
+          name="language"
+        />
+      </div>
+
+      <div class="form-group form-checkbox">
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="model.userPreferences!.notificationType!.email"
+            name="notifEmail"
+          />
+          Email Notifications
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="model.userPreferences!.notificationType!.sms"
+            name="notifSms"
+          />
+          SMS Notifications
+        </label>
+      </div>
+
+      <div class="form-group form-checkbox">
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="model.userPreferences!.userNotifications!.newsLetter"
+            name="newsLetter"
+          />
+          Newsletter
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="model.userPreferences!.userNotifications!.billings"
+            name="billings"
+          />
+          Billings
+        </label>
+      </div>
+
+      @if (error()) {
+        <div class="alert alert-error">{{ error() }}</div>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : 'Save' }}
+        </button>
+        <button type="button" class="btn" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  }
+</div>

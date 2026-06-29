@@ -1,0 +1,26 @@
+<div class="page">
+  <h1>SmartConfig</h1>
+  <p class="subtitle">Angular frontend for the SmartConfig API.</p>
+
+  <div class="card-grid">
+    <a routerLink="/hello-world" class="card">
+      <h2>Say Hello</h2>
+      <p>Test the Orleans backend by sending a hello world message.</p>
+    </a>
+
+    <a routerLink="/user-configs/search" class="card">
+      <h2>User Configs</h2>
+      <p>Search, create, and manage user configurations.</p>
+    </a>
+
+    <a [href]="config.apiUrl + '/swagger'" target="_blank" rel="noopener" class="card">
+      <h2>Swagger</h2>
+      <p>Browse the full API documentation.</p>
+    </a>
+
+    <a [href]="config.apiUrl + '/orleans'" target="_blank" rel="noopener" class="card">
+      <h2>Orleans Dashboard</h2>
+      <p>Monitor Orleans grains and silo.</p>
+    </a>
+  </div>
+</div>
